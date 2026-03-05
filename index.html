@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bebeto Coach Services – Instant Online Booking Demo</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-navy: #001f3f;
+        --accent-gold: #d4af37;
+        --success-green: #28a745;
+        --bg-light: #f8f9fa;
+        --text-dark: #333333;
+        --text-light: #ffffff;
+        --error-red: #dc3545;
+        --seat-booked: #ced4da;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--text-dark);
+        background-color: #ffffff;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        outline: none;
+      }
+
+      /* Header / Nav */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(0, 31, 63, 0.97);
+        backdrop-filter: blur(8px);
+        color: var(--text-light);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: 0.03em;
+      }
+
+      .logo span {
+        border-bottom: 3px solid var(--accent-gold);
+        padding-bottom: 0.15rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .nav-links a {
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.2rem;
+        width: 0;
+        height: 2px;
+        background: var(--accent-gold);
+        transition: width 0.2s ease-out;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.6rem 1.3rem;
+        border-radius: 999px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: transform 0.15s ease, box-shadow 0.15s ease,
+          background-color 0.15s ease, color 0.15s ease;
+        border: 1px solid transparent;
+      }
+
+      .btn-primary {
+        background: var(--success-green);
+        color: var(--text-light);
+        box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(40, 167, 69, 0.5);
+        background: #23923b;
+      }
+
+      .btn-outline-light {
+        background: transparent;
+        color: var(--text-light);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      .btn-outline-light:hover {
+        background: var(--text-light);
+        color: var(--primary-navy);
+      }
+
+      .btn-secondary {
+        background: var(--primary-navy);
+        color: var(--text-light);
+      }
+
+      .btn-secondary:hover {
+        background: #002956;
+      }
+
+      .mobile-menu-toggle {
+        display: none;
+        background: transparent;
+        color: var(--text-light);
+        font-size: 1.3rem;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        min-height: 80vh;
+        color: var(--text-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.7)
+          ),
+          url("https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        z-index: -2;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top left,
+          rgba(212, 175, 55, 0.1),
+          transparent 60%
+        );
+        z-index: -1;
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: center;
+        padding: 4rem 0 3rem;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.2rem, 3vw + 1.5rem, 3.1rem);
+        margin-bottom: 1rem;
+        font-weight: 600;
+        color: black;
+      }
+
+      .hero-copy h1 span {
+        color: var(--accent-gold);
+      }
+
+      .hero-copy p {
+        max-width: 32rem;
+        margin-bottom: 1.5rem;
+        opacity: 0.9;
+      }
+
+      .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .badge {
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        font-size: 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        backdrop-filter: blur(6px);
+        background: rgba(0, 0, 0, 0.25);
+      }
+
+      .badge span.icon {
+        font-size: 1rem;
+      }
+
+      .hero-search-card {
+        background: rgba(255, 255, 255, 0.98);
+        color: var(--text-dark);
+        border-radius: 1.25rem;
+        padding: 1.75rem 1.5rem 1.5rem;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+        max-width: 420px;
+        margin-left: auto;
+      }
+
+      .hero-search-card h2 {
+        font-size: 1.25rem;
+        margin: 0 0 0.5rem;
+      }
+
+      .hero-search-card p {
+        font-size: 0.9rem;
+        margin: 0 0 1.25rem;
+        color: #555;
+      }
+
+      .form-row {
+        display: grid;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .form-row.inline-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .form-group label {
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      select,
+      input[type="date"],
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"] {
+        border-radius: 0.75rem;
+        border: 1px solid #ced4da;
+        padding: 0.55rem 0.7rem;
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      select:focus,
+      input:focus {
+        border-color: var(--primary-navy);
+        box-shadow: 0 0 0 1px rgba(0, 31, 63, 0.15);
+      }
+
+      .helper-text {
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin-top: 0.2rem;
+      }
+
+      .trust-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.75rem;
+      }
+
+      .trust-pill {
+        border-radius: 999px;
+        padding: 0.2rem 0.6rem;
+        font-size: 0.7rem;
+        background: #f1f3f5;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .trust-pill span.icon {
+        font-size: 0.85rem;
+      }
+
+      /* Sections */
+      section {
+        padding: 3.5rem 0;
+      }
+
+      section:nth-of-type(odd) {
+        background: #ffffff;
+      }
+
+      section:nth-of-type(even) {
+        background: var(--bg-light);
+      }
+
+      .section-header {
+        text-align: left;
+        margin-bottom: 2rem;
+      }
+
+      .section-eyebrow {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        color: #6c757d;
+        margin-bottom: 0.35rem;
+      }
+
+      .section-title {
+        font-size: 1.9rem;
+        margin: 0;
+      }
+
+      .section-subtitle {
+        margin-top: 0.4rem;
+        color: #6c757d;
+        max-width: 36rem;
+        font-size: 0.95rem;
+      }
+
+      /* Routes */
+      #routes {
+        scroll-margin-top: 80px;
+      }
+
+      .routes-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .routes-meta {
+        font-size: 0.85rem;
+        color: #6c757d;
+      }
+
+      .routes-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .route-card {
+        background: #ffffff;
+        border-radius: 1.25rem;
+        padding: 1rem;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        border: 1px solid transparent;
+        transition: box-shadow 0.15s ease, transform 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .route-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+        border-color: rgba(0, 31, 63, 0.12);
+      }
+
+      .route-image {
+        border-radius: 1rem;
+        height: 120px;
+        background-image: linear-gradient(
+            to top,
+            rgba(0, 31, 63, 0.6),
+            rgba(0, 31, 63, 0.1)
+          ),
+          url("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80");
+        background-size: cover;
+        background-position: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .route-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .route-pricing {
+        font-size: 0.9rem;
+      }
+
+      .route-pricing span.tier {
+        font-weight: 500;
+        color: #495057;
+      }
+
+      .route-pricing span.vip {
+        color: var(--accent-gold);
+      }
+
+      .route-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        color: #6c757d;
+      }
+
+      .amenities {
+        display: flex;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .amenity-pill {
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        background: #f1f3f5;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .route-card-footer {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .route-frequency {
+        font-size: 0.8rem;
+        color: #6c757d;
+      }
+
+      /* Seat selection */
+      #seat-selection {
+        scroll-margin-top: 80px;
+      }
+
+      .step {
+        display: none;
+      }
+
+      .step-active {
+        display: block;
+      }
+
+      .seat-layout-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+        gap: 2rem;
+        align-items: flex-start;
+      }
+
+      .seat-bus-card {
+        background: #ffffff;
+        border-radius: 1.25rem;
+        padding: 1.25rem;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      }
+
+      .seat-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      .seat-legend {
+        display: flex;
+        gap: 0.75rem;
+        font-size: 0.8rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .legend-swatch {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid #adb5bd;
+      }
+
+      .swatch-available {
+        background: #ffffff;
+      }
+
+      .swatch-selected {
+        background: var(--accent-gold);
+        border-color: #b8962f;
+      }
+
+      .swatch-booked {
+        background: var(--seat-booked);
+      }
+
+      .seat-grid {
+        margin-top: 0.6rem;
+        padding: 0.75rem;
+        background: #f1f3f5;
+        border-radius: 1rem;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.4rem;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .seat {
+        border-radius: 0.6rem;
+        padding: 0.4rem 0.1rem;
+        border: 1px solid #adb5bd;
+        background: #ffffff;
+        font-size: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.1rem;
+        min-width: 52px;
+        min-height: 42px;
+        transition: transform 0.1s ease, box-shadow 0.1s ease,
+          background-color 0.1s ease, border-color 0.1s ease;
+      }
+
+      .seat span.seat-number {
+        font-weight: 500;
+      }
+
+      .seat span.seat-class {
+        font-size: 0.65rem;
+        color: #6c757d;
+      }
+
+      .seat-available:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.07);
+        border-color: var(--primary-navy);
+      }
+
+      .seat-selected {
+        background: var(--accent-gold);
+        border-color: #b8962f;
+        color: #1f2933;
+        box-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);
+      }
+
+      .seat-booked {
+        background: var(--seat-booked);
+        color: #6c757d;
+        border-style: dashed;
+        cursor: not-allowed;
+      }
+
+      .seat-aisle {
+        visibility: hidden;
+      }
+
+      .seat-sidebar {
+        background: #ffffff;
+        border-radius: 1.25rem;
+        padding: 1.25rem;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 90px;
+      }
+
+      .sidebar-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+
+      .sidebar-route {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .sidebar-route span {
+        font-weight: 500;
+      }
+
+      .sidebar-meta {
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-bottom: 0.9rem;
+      }
+
+      .sidebar-seats-list {
+        border-top: 1px dashed #dee2e6;
+        border-bottom: 1px dashed #dee2e6;
+        padding: 0.5rem 0;
+        margin-bottom: 0.7rem;
+        min-height: 2rem;
+        font-size: 0.85rem;
+      }
+
+      .sidebar-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 0.85rem;
+      }
+
+      .sidebar-total-label {
+        font-size: 0.9rem;
+        color: #6c757d;
+      }
+
+      .sidebar-total-amount {
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      .muted {
+        color: #6c757d;
+        font-size: 0.8rem;
+      }
+
+      .error-text {
+        color: var(--error-red);
+        font-size: 0.8rem;
+        margin-top: 0.25rem;
+      }
+
+      /* Forms common */
+      .card {
+        background: #ffffff;
+        border-radius: 1.25rem;
+        padding: 1.5rem;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      }
+
+      .card-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        gap: 1rem;
+      }
+
+      .card-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .step-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #6c757d;
+      }
+
+      .two-column-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.25rem;
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .badge-soft {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        background: rgba(0, 31, 63, 0.06);
+        color: #495057;
+      }
+
+      /* Payment */
+      .payment-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 1.75rem;
+        align-items: flex-start;
+      }
+
+      .payment-amount {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+
+      .payment-note {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-bottom: 1rem;
+      }
+
+      .trust-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
+
+      .trust-badge {
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        background: #f1f3f5;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .support-card {
+        font-size: 0.85rem;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 31, 63, 0.95),
+          rgba(0, 31, 63, 0.9)
+        );
+        color: var(--text-light);
+        border-radius: 1.25rem;
+        padding: 1.25rem 1.4rem;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+
+      .support-card h3 {
+        margin: 0 0 0.4rem;
+        font-size: 1.05rem;
+      }
+
+      .support-card p {
+        margin: 0 0 0.6rem;
+        font-size: 0.85rem;
+        opacity: 0.9;
+      }
+
+      .support-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+      }
+
+      .support-item span.icon {
+        font-size: 1rem;
+      }
+
+      /* Spinner */
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: #ffffff;
+        animation: spin 0.7s linear infinite;
+        margin-right: 0.45rem;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Confirmation */
+      #confirmation {
+        scroll-margin-top: 80px;
+      }
+
+      .ticket-card {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+        gap: 1.5rem;
+        align-items: stretch;
+      }
+
+      .ticket-main {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 31, 63, 0.98),
+          rgba(0, 31, 63, 0.9)
+        );
+        color: var(--text-light);
+        border-radius: 1.25rem;
+        padding: 1.4rem 1.6rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ticket-main::after {
+        content: "";
+        position: absolute;
+        inset: -20%;
+        background: radial-gradient(
+          circle at top right,
+          rgba(212, 175, 55, 0.2),
+          transparent 55%
+        );
+        opacity: 0.9;
+        z-index: -1;
+      }
+
+      .ticket-main-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.8rem;
+      }
+
+      .ticket-brand {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .ticket-brand span {
+        color: var(--accent-gold);
+      }
+
+      .ticket-ref {
+        font-size: 0.8rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .ticket-route {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .ticket-route-main {
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+
+      .ticket-route-arrow {
+        font-size: 1.1rem;
+        color: var(--accent-gold);
+      }
+
+      .ticket-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 0.6rem;
+      }
+
+      .ticket-meta-item {
+        font-size: 0.8rem;
+      }
+
+      .ticket-meta-label {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.7rem;
+        opacity: 0.75;
+      }
+
+      .ticket-meta-value {
+        font-weight: 500;
+      }
+
+      .ticket-footer {
+        margin-top: 1rem;
+        border-top: 1px dashed rgba(255, 255, 255, 0.35);
+        padding-top: 0.6rem;
+        font-size: 0.8rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .ticket-note {
+        opacity: 0.8;
+      }
+
+      .ticket-qr {
+        background: #ffffff;
+        border-radius: 1.1rem;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .qr-placeholder {
+        width: 120px;
+        height: 120px;
+        border-radius: 0.75rem;
+        border: 2px dashed #adb5bd;
+        display: grid;
+        place-items: center;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: #868e96;
+      }
+
+      .ticket-qr small {
+        font-size: 0.75rem;
+        color: #6c757d;
+      }
+
+      .ticket-actions {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-ghost {
+        background: #ffffff;
+        color: var(--primary-navy);
+        border: 1px solid rgba(0, 31, 63, 0.18);
+      }
+
+      .btn-ghost:hover {
+        background: var(--bg-light);
+      }
+
+      /* Footer */
+      footer {
+        background: #000814;
+        color: #dee2e6;
+        padding: 2.5rem 0 1.5rem;
+        font-size: 0.85rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-logo {
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+
+      .footer-logo span {
+        color: var(--accent-gold);
+      }
+
+      .footer-section-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+      }
+
+      .footer-link-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.3rem;
+      }
+
+      .footer-link-list a {
+        color: #ced4da;
+      }
+
+      .footer-link-list a:hover {
+        color: var(--accent-gold);
+      }
+
+      .footer-meta {
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        padding-top: 0.75rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        color: #868e96;
+      }
+
+      .social-row {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .social-pill {
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        border: 1px solid rgba(222, 226, 230, 0.35);
+      }
+
+      /* Utility */
+      .hidden {
+        display: none !important;
+      }
+
+      /* Responsive */
+      @media (max-width: 992px) {
+        .hero-inner {
+          grid-template-columns: minmax(0, 1.4fr);
+          padding-top: 3.25rem;
+        }
+
+        .hero-search-card {
+          margin: 2rem auto 0;
+        }
+
+        .routes-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .seat-layout-wrapper {
+          grid-template-columns: minmax(0, 1.7fr);
+        }
+
+        .seat-sidebar {
+          position: static;
+        }
+
+        .ticket-card,
+        .payment-layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .footer-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav {
+          padding: 0.6rem 0;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          background: rgba(0, 31, 63, 0.98);
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 0.75rem 1.25rem 1rem;
+          border-radius: 0 0 0 1rem;
+          min-width: 200px;
+          transform-origin: top right;
+          transform: scaleY(0.7);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .nav-links.nav-open {
+          opacity: 1;
+          pointer-events: auto;
+          transform: scaleY(1);
+        }
+
+        .mobile-menu-toggle {
+          display: inline-flex;
+        }
+
+        .hero {
+          text-align: left;
+        }
+
+        .hero-copy h1 {
+          font-size: 2rem;
+        }
+
+        .routes-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .two-column-form {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .footer-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="logo">
+          <span>Bebeto Coach</span> Services
+        </div>
+        <nav>
+          <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+            ☰
+          </button>
+          <div class="nav-links" id="navLinks">
+            <a href="#hero">Home</a>
+            <a href="#routes">Routes</a>
+            <a href="#fleet">Fleet</a>
+            <a href="#contact">Contact</a>
+            <button class="btn btn-primary" id="navBookNow">Book Now</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero / Search -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="badge">
+            <span class="icon">🕒</span>
+            <span>Skip the WhatsApp queue</span>
+          </div>
+          <h1>
+            Book Your Journey Instantly — <span>No WhatsApp Waits</span>
+          </h1>
+          <p>
+            Luxury, air-conditioned coaches across East Africa: Nairobi ↔ Kampala ↔
+            Juba ↔ Kigali. Reserve verified seats in seconds with a modern, secure
+            booking experience.
+          </p>
+          <div class="hero-badges">
+            <div class="badge">
+              <span class="icon">⭐</span>
+              VIP &amp; Regular seats
+            </div>
+            <div class="badge">
+              <span class="icon">📶</span>
+              WiFi, power, extra legroom
+            </div>
+            <div class="badge">
+              <span class="icon">🛡️</span>
+              Official Bebeto booking — beware of scams
+            </div>
+          </div>
+          <button class="btn btn-outline-light" id="heroSeeRoutes">
+            View today’s routes
+          </button>
+        </div>
+        <div class="hero-search-card" aria-label="Search buses">
+          <h2>Search Bebeto Coaches</h2>
+          <p>Choose your trip and instantly see available luxury buses.</p>
+          <form id="searchForm">
+            <div class="form-row inline-2">
+              <div class="form-group">
+                <label for="fromSelect">From</label>
+                <select id="fromSelect" required>
+                  <option value="Nairobi" selected>Nairobi</option>
+                  <option value="Kampala">Kampala</option>
+                  <option value="Juba">Juba</option>
+                  <option value="Kigali">Kigali</option>
+                  <option value="Bujumbura">Bujumbura</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="toSelect">To</label>
+                <select id="toSelect" required>
+                  <option value="Kampala" selected>Kampala</option>
+                  <option value="Nairobi">Nairobi</option>
+                  <option value="Juba">Juba</option>
+                  <option value="Kigali">Kigali</option>
+                  <option value="Bujumbura">Bujumbura</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dateInput">Travel date</label>
+                <input id="dateInput" type="date" required />
+                <div class="helper-text">
+                  Same-day evening departures available on most routes.
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+              Search Buses
+            </button>
+          </form>
+          <div class="trust-row">
+            <div class="trust-pill">
+              <span class="icon">✅</span> Secure M-Pesa payments
+            </div>
+            <div class="trust-pill">
+              <span class="icon">🛡️</span> Official Bebeto booking
+            </div>
+            <div class="trust-pill">
+              <span class="icon">📞</span> 24/7 WhatsApp support
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Routes -->
+    <section id="routes">
+      <div class="container">
+        <div class="section-header">
+          <div class="routes-header-row">
+            <div>
+              <div class="section-eyebrow">Popular cross-border routes</div>
+              <h2 class="section-title">Choose your Bebeto route</h2>
+              <p class="section-subtitle">
+                Transparent pricing for Regular and VIP classes. Tap a route to see
+                live seat availability and complete your booking in a few clicks.
+              </p>
+            </div>
+            <div class="routes-meta" id="routesMeta">
+              Showing routes for your selected date. Adjust above to update.
+            </div>
+          </div>
+        </div>
+
+        <div class="routes-grid" id="routesGrid">
+          <!-- Route cards populated statically and enhanced by JS -->
+          <article class="route-card" data-route-id="nairobi-kampala">
+            <div class="route-image" aria-hidden="true"></div>
+            <div class="route-title">Nairobi → Kampala</div>
+            <div class="route-pricing">
+              <span class="tier">Regular</span> KES 3,500 &nbsp;|&nbsp;
+              <span class="tier vip">VIP</span> KES 6,000
+            </div>
+            <div class="route-meta">
+              <span>Daily departure · 4:00 PM</span>
+              <span>12–13 hrs</span>
+            </div>
+            <div class="amenities">
+              <div class="amenity-pill">📶 WiFi</div>
+              <div class="amenity-pill">❄️ AC</div>
+              <div class="amenity-pill">🔌 Charging</div>
+            </div>
+            <div class="route-card-footer">
+              <div class="route-frequency">Few VIP seats left today</div>
+              <button class="btn btn-secondary btn-sm route-book-btn">
+                Book Now
+              </button>
+            </div>
+          </article>
+
+          <article class="route-card" data-route-id="nairobi-juba">
+            <div class="route-image" aria-hidden="true"></div>
+            <div class="route-title">Nairobi → Juba</div>
+            <div class="route-pricing">
+              <span class="tier">Regular</span> KES 8,500 &nbsp;|&nbsp;
+              <span class="tier vip">VIP</span> KES 13,500
+            </div>
+            <div class="route-meta">
+              <span>Mon, Wed, Sat · 3:00 PM</span>
+              <span>18–20 hrs</span>
+            </div>
+            <div class="amenities">
+              <div class="amenity-pill">📶 WiFi</div>
+              <div class="amenity-pill">❄️ AC</div>
+              <div class="amenity-pill">🛏️ Recliner</div>
+            </div>
+            <div class="route-card-footer">
+              <div class="route-frequency">High demand · Juba corridor</div>
+              <button class="btn btn-secondary btn-sm route-book-btn">
+                Book Now
+              </button>
+            </div>
+          </article>
+
+          <article class="route-card" data-route-id="nairobi-kigali">
+            <div class="route-image" aria-hidden="true"></div>
+            <div class="route-title">Nairobi → Kigali</div>
+            <div class="route-pricing">
+              <span class="tier">Regular</span> KES 4,800 &nbsp;|&nbsp;
+              <span class="tier vip">VIP</span> KES 7,800
+            </div>
+            <div class="route-meta">
+              <span>Daily departure · 5:30 PM</span>
+              <span>16–18 hrs</span>
+            </div>
+            <div class="amenities">
+              <div class="amenity-pill">📶 WiFi</div>
+              <div class="amenity-pill">❄️ AC</div>
+              <div class="amenity-pill">🎬 Entertainment</div>
+            </div>
+            <div class="route-card-footer">
+              <div class="route-frequency">Border assistance included</div>
+              <button class="btn btn-secondary btn-sm route-book-btn">
+                Book Now
+              </button>
+            </div>
+          </article>
+
+          <article class="route-card" data-route-id="nairobi-bujumbura">
+            <div class="route-image" aria-hidden="true"></div>
+            <div class="route-title">Nairobi → Bujumbura</div>
+            <div class="route-pricing">
+              <span class="tier">Regular</span> KES 6,200 &nbsp;|&nbsp;
+              <span class="tier vip">VIP</span> KES 10,200
+            </div>
+            <div class="route-meta">
+              <span>Tue, Thu, Sun · 4:30 PM</span>
+              <span>20–22 hrs</span>
+            </div>
+            <div class="amenities">
+              <div class="amenity-pill">📶 WiFi</div>
+              <div class="amenity-pill">❄️ AC</div>
+              <div class="amenity-pill">🔌 Charging</div>
+            </div>
+            <div class="route-card-footer">
+              <div class="route-frequency">Connects via Kigali</div>
+              <button class="btn btn-secondary btn-sm route-book-btn">
+                Book Now
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seat Selection -->
+    <section id="seat-selection" class="step">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Step 1 · Choose your seats</div>
+          <h2 class="section-title">Real-time coach seat selection</h2>
+          <p class="section-subtitle">
+            Tap to reserve your exact seat on the coach. VIP seats are at the
+            front; Regular seats make up the main cabin. Grey seats show those
+            already booked today.
+          </p>
+        </div>
+        <div class="seat-layout-wrapper">
+          <div class="seat-bus-card">
+            <div class="seat-header-row">
+              <div>
+                <strong id="seatRouteTitle">Route: —</strong>
+                <div class="muted" id="seatRouteMeta">Select a route to begin.</div>
+              </div>
+              <div class="seat-legend">
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-available"></span> Available
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-selected"></span> Selected
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-booked"></span> Booked
+                </div>
+              </div>
+            </div>
+            <div class="seat-grid" id="seatGrid" aria-label="Seat map">
+              <!-- Seats rendered via JavaScript -->
+            </div>
+          </div>
+          <aside class="seat-sidebar" aria-label="Booking summary">
+            <div class="sidebar-title">Selected seats</div>
+            <div class="sidebar-route" id="sidebarRouteSummary">Route: —</div>
+            <div class="sidebar-meta" id="sidebarDateTime">Travel date: —</div>
+            <div class="sidebar-seats-list" id="sidebarSeatsList">
+              Choose at least one seat to continue.
+            </div>
+            <div class="sidebar-total">
+              <div class="sidebar-total-label">Total fare</div>
+              <div class="sidebar-total-amount" id="sidebarTotal">KES 0</div>
+            </div>
+            <div class="muted">
+              VIP seats (front rows) are billed at the VIP rate; all other seats at
+              Regular class.
+            </div>
+            <div id="seatError" class="error-text hidden">
+              Please select at least one seat to continue.
+            </div>
+            <div class="form-actions" style="margin-top: 1rem;">
+              <button class="btn btn-outline-light btn-ghost" id="backToRoutes">
+                Back to routes
+              </button>
+              <button class="btn btn-primary" id="continueToDetails" disabled>
+                Continue to Details
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Passenger Details -->
+    <section id="passenger-details" class="step">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Step 2 · Passenger information</div>
+          <h2 class="section-title">Tell us who is travelling</h2>
+          <p class="section-subtitle">
+            We’ll use these details to issue your digital ticket and assist you at
+            boarding. Bebeto never shares passenger data with unauthorized third
+            parties.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="step-label">Passenger &amp; contact</div>
+              <div class="card-title">Lead traveller details</div>
+            </div>
+            <div class="badge-soft" id="detailsSummary">
+              Seats selected: 0 · Fare: KES 0
+            </div>
+          </div>
+          <form id="passengerForm">
+            <div class="two-column-form">
+              <div class="form-group">
+                <label for="fullName">Full name</label>
+                <input
+                  id="fullName"
+                  type="text"
+                  placeholder="As per ID or passport"
+                  required
+                />
+                <div class="error-text hidden" data-error-for="fullName">
+                  Please enter the passenger’s full name.
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="phone">Mobile phone (WhatsApp)</label>
+                <input
+                  id="phone"
+                  type="tel"
+                  placeholder="+254 7XX XXX XXX"
+                  required
+                />
+                <div class="error-text hidden" data-error-for="phone">
+                  Please enter a valid phone number.
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email address</label>
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                />
+                <div class="error-text hidden" data-error-for="email">
+                  Please enter a valid email address.
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="idNumber">ID / Passport number</label>
+                <input
+                  id="idNumber"
+                  type="text"
+                  placeholder="National ID or passport"
+                  required
+                />
+                <div class="error-text hidden" data-error-for="idNumber">
+                  Please enter your ID or passport number.
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="backToSeats">
+                Back to seats
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Continue to Payment
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment Simulation -->
+    <section id="payment" class="step">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Step 3 · Secure payment</div>
+          <h2 class="section-title">Pay via M-Pesa and confirm instantly</h2>
+          <p class="section-subtitle">
+            This is a mock payment flow to demonstrate how Bebeto can offer a
+            secure, automated M-Pesa checkout without manual WhatsApp confirmations.
+          </p>
+        </div>
+        <div class="payment-layout">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <div class="step-label">Mpesa checkout</div>
+                <div class="card-title">Pay with your phone</div>
+              </div>
+            </div>
+            <div class="payment-amount" id="paymentAmount">
+              Pay KES 0 via M-Pesa
+            </div>
+            <div class="payment-note">
+              Enter the mobile number you use for M-Pesa. In a live system, you’d
+              receive a push prompt to confirm the payment on your handset.
+            </div>
+            <form id="paymentForm">
+              <div class="form-group">
+                <label for="mpesaPhone">M-Pesa phone number</label>
+                <input
+                  id="mpesaPhone"
+                  type="tel"
+                  placeholder="+254 7XX XXX XXX"
+                  required
+                />
+                <div class="error-text hidden" data-error-for="mpesaPhone">
+                  Please enter the M-Pesa phone number.
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-ghost" id="backToDetails">
+                  Back to details
+                </button>
+                <button type="submit" class="btn btn-primary" id="payNowBtn">
+                  <span class="spinner hidden" id="paySpinner"></span>
+                  <span id="payNowLabel">Pay Now</span>
+                </button>
+              </div>
+            </form>
+            <div class="trust-badges">
+              <div class="trust-badge">
+                <span>🔒</span> Secure M-Pesa integration
+              </div>
+              <div class="trust-badge">
+                <span>✅</span> Automated ticket issuance
+              </div>
+              <div class="trust-badge">
+                <span>⚠️</span> Official Bebeto platform – beware fake agents
+              </div>
+            </div>
+          </div>
+          <aside class="support-card" id="fleet">
+            <h3>Travel with a trusted regional brand</h3>
+            <p>
+              Modern Bebeto coaches feature reclining seats, power outlets, WiFi,
+              entertainment and professional crews on all major East African
+              corridors.
+            </p>
+            <div class="support-item">
+              <span class="icon">📞</span>
+              <span>
+                24/7 support:&nbsp;<strong>+256 782 236 428</strong> (WhatsApp)
+              </span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmation -->
+    <section id="confirmation" class="step">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Step 4 · Digital ticket</div>
+          <h2 class="section-title">You’re booked with Bebeto</h2>
+          <p class="section-subtitle">
+            This demo shows how an instant digital ticket could look once payment
+            is confirmed — including route, seats, and a scannable QR code at the
+            coach.
+          </p>
+        </div>
+        <div class="ticket-card">
+          <div class="ticket-main">
+            <div class="ticket-main-header">
+              <div class="ticket-brand">
+                Bebeto <span>Coach</span> Services
+              </div>
+              <div class="ticket-ref" id="ticketReference">
+                Ref: —
+              </div>
+            </div>
+            <div class="ticket-route">
+              <div class="ticket-route-main" id="ticketRouteMain">
+                — → —
+              </div>
+              <div class="ticket-route-arrow">⟶</div>
+              <div class="ticket-route-meta">
+                <div id="ticketTravelDate">Date: —</div>
+                <div id="ticketTravelTime">Departure: —</div>
+              </div>
+            </div>
+            <div class="ticket-meta-grid">
+              <div class="ticket-meta-item">
+                <div class="ticket-meta-label">Passenger</div>
+                <div class="ticket-meta-value" id="ticketPassenger">—</div>
+              </div>
+              <div class="ticket-meta-item">
+                <div class="ticket-meta-label">Seats</div>
+                <div class="ticket-meta-value" id="ticketSeats">—</div>
+              </div>
+              <div class="ticket-meta-item">
+                <div class="ticket-meta-label">Amount paid</div>
+                <div class="ticket-meta-value" id="ticketAmount">KES 0</div>
+              </div>
+            </div>
+            <div class="ticket-footer">
+              <div class="ticket-note">
+                Please arrive at the Bebeto terminal at least
+                <strong>30 minutes</strong> before departure with your ID/passport.
+              </div>
+              <div class="badge-soft">Thank you for choosing Bebeto. Safe travels!</div>
+            </div>
+          </div>
+          <aside class="ticket-qr">
+            <div class="qr-placeholder">QR CODE</div>
+            <small>
+              In the live system this QR would be scannable at boarding for instant
+              validation.
+            </small>
+            <div class="ticket-actions">
+              <button class="btn btn-ghost" id="downloadPdfBtn">
+                Download PDF
+              </button>
+              <button class="btn btn-secondary" id="addToCalendarBtn">
+                Add to Calendar
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-logo">
+              <span>Bebeto</span> Coach Services
+            </div>
+            <p>
+              Demonstration of a modern online booking experience for Bebeto’s
+              regional coach network — built to replace slow manual WhatsApp
+              inquiries with instant, secure seat reservations.
+            </p>
+          </div>
+          <div>
+            <div class="footer-section-title">Contact &amp; Support</div>
+            <ul class="footer-link-list">
+              <li>WhatsApp: <strong>+256 782 236 428</strong></li>
+              <li>WhatsApp: +254 7XX XXX XXX</li>
+              <li>Email: bookings@bebetocoach.com (demo)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-section-title">Stay connected</div>
+            <ul class="footer-link-list">
+              <li><a href="#">Facebook</a></li>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">X (Twitter)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <div>© <span id="currentYear"></span> Bebeto Coach Services. Demo experience only.</div>
+          <div class="social-row">
+            <span>Powered by</span>
+            <span class="social-pill">Modern web booking UX</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Global booking state
+      const bookingState = {
+        route: null,
+        from: null,
+        to: null,
+        date: null,
+        seats: [],
+        passenger: {},
+        amount: 0,
+        reference: null,
+      };
+
+      const routesConfig = {
+        "nairobi-kampala": {
+          id: "nairobi-kampala",
+          from: "Nairobi",
+          to: "Kampala",
+          departureTime: "4:00 PM",
+          duration: "12–13 hrs",
+          regularPrice: 3500,
+          vipPrice: 6000,
+        },
+        "nairobi-juba": {
+          id: "nairobi-juba",
+          from: "Nairobi",
+          to: "Juba",
+          departureTime: "3:00 PM",
+          duration: "18–20 hrs",
+          regularPrice: 8500,
+          vipPrice: 13500,
+        },
+        "nairobi-kigali": {
+          id: "nairobi-kigali",
+          from: "Nairobi",
+          to: "Kigali",
+          departureTime: "5:30 PM",
+          duration: "16–18 hrs",
+          regularPrice: 4800,
+          vipPrice: 7800,
+        },
+        "nairobi-bujumbura": {
+          id: "nairobi-bujumbura",
+          from: "Nairobi",
+          to: "Bujumbura",
+          departureTime: "4:30 PM",
+          duration: "20–22 hrs",
+          regularPrice: 6200,
+          vipPrice: 10200,
+        },
+      };
+
+      const bookedSeatNumbers = [2, 3, 4, 9, 13, 17, 22, 30, 31, 36];
+
+      function formatCurrency(amount) {
+        return "KES " + amount.toLocaleString("en-KE");
+      }
+
+      function smoothScrollTo(selector) {
+        const el = document.querySelector(selector);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function updateRoutesMeta() {
+        const routesMeta = document.getElementById("routesMeta");
+        if (!routesMeta) return;
+        if (bookingState.date) {
+          routesMeta.textContent =
+            "Showing buses for " +
+            bookingState.from +
+            " → " +
+            bookingState.to +
+            " on " +
+            bookingState.date +
+            ". Tap a route to proceed.";
+        } else {
+          routesMeta.textContent =
+            "Showing routes for your selected date. Adjust above to update.";
+        }
+      }
+
+      function setActiveStep(stepId) {
+        const steps = ["seat-selection", "passenger-details", "payment", "confirmation"];
+        steps.forEach((id) => {
+          const section = document.getElementById(id);
+          if (!section) return;
+          if (id === stepId) {
+            section.classList.add("step-active");
+          } else {
+            section.classList.remove("step-active");
+          }
+        });
+      }
+
+      function buildSeatGrid() {
+        const seatGrid = document.getElementById("seatGrid");
+        if (!seatGrid || !bookingState.route) return;
+        seatGrid.innerHTML = "";
+
+        const totalSeats = 40;
+        for (let i = 1; i <= totalSeats; i++) {
+          const seatBtn = document.createElement("button");
+          seatBtn.type = "button";
+          seatBtn.classList.add("seat");
+
+          const isBooked = bookedSeatNumbers.includes(i);
+          const isVip = i <= 8; // first 8 seats as VIP
+
+          seatBtn.dataset.seatNumber = String(i);
+          seatBtn.dataset.class = isVip ? "VIP" : "Regular";
+
+          const numberSpan = document.createElement("span");
+          numberSpan.classList.add("seat-number");
+          numberSpan.textContent = i;
+
+          const classSpan = document.createElement("span");
+          classSpan.classList.add("seat-class");
+          classSpan.textContent = isVip ? "VIP" : "Regular";
+
+          seatBtn.appendChild(numberSpan);
+          seatBtn.appendChild(classSpan);
+
+          if (isBooked) {
+            seatBtn.classList.add("seat-booked");
+            seatBtn.disabled = true;
+          } else {
+            seatBtn.classList.add("seat-available");
+            seatBtn.addEventListener("click", () => toggleSeatSelection(i, isVip));
+          }
+
+          // create aisle gap after 2nd column visually by using margins
+          if (i % 4 === 3) {
+            seatBtn.style.marginLeft = "0.8rem";
+          }
+
+          seatGrid.appendChild(seatBtn);
+        }
+      }
+
+      function toggleSeatSelection(seatNumber, isVip) {
+        const index = bookingState.seats.findIndex((s) => s.number === seatNumber);
+        if (index >= 0) {
+          bookingState.seats.splice(index, 1);
+        } else {
+          bookingState.seats.push({
+            number: seatNumber,
+            class: isVip ? "VIP" : "Regular",
+          });
+        }
+        updateSeatUI();
+      }
+
+      function updateSeatUI() {
+        const seatGrid = document.getElementById("seatGrid");
+        const sidebarSeatsList = document.getElementById("sidebarSeatsList");
+        const sidebarTotal = document.getElementById("sidebarTotal");
+        const continueBtn = document.getElementById("continueToDetails");
+        const seatError = document.getElementById("seatError");
+
+        if (!seatGrid) return;
+
+        // Update seat button styles
+        seatGrid.querySelectorAll(".seat-available, .seat-selected").forEach((btn) => {
+          const seatNumber = parseInt(btn.dataset.seatNumber || "0", 10);
+          const isSelected = bookingState.seats.some(
+            (s) => s.number === seatNumber
+          );
+          btn.classList.toggle("seat-selected", isSelected);
+        });
+
+        if (bookingState.seats.length === 0) {
+          sidebarSeatsList.textContent = "Choose at least one seat to continue.";
+          sidebarTotal.textContent = "KES 0";
+          continueBtn.disabled = true;
+        } else {
+          sidebarSeatsList.textContent = bookingState.seats
+            .map((s) => `${s.class} ${s.number}`)
+            .sort((a, b) => {
+              const numA = parseInt(a.split(" ").pop(), 10);
+              const numB = parseInt(b.split(" ").pop(), 10);
+              return numA - numB;
+            })
+            .join(", ");
+          const total = calculateTotalFare();
+          bookingState.amount = total;
+          sidebarTotal.textContent = formatCurrency(total);
+          continueBtn.disabled = false;
+        }
+
+        if (seatError) {
+          seatError.classList.add("hidden");
+        }
+
+        updateDetailsSummary();
+        updatePaymentAmount();
+      }
+
+      function calculateTotalFare() {
+        if (!bookingState.route) return 0;
+        const config = routesConfig[bookingState.route.id];
+        if (!config) return 0;
+        let total = 0;
+        bookingState.seats.forEach((s) => {
+          if (s.class === "VIP") {
+            total += config.vipPrice;
+          } else {
+            total += config.regularPrice;
+          }
+        });
+        return total;
+      }
+
+      function selectRoute(routeId) {
+        const config = routesConfig[routeId];
+        if (!config) return;
+        bookingState.route = config;
+        bookingState.from = config.from;
+        bookingState.to = config.to;
+        bookingState.seats = [];
+        bookingState.amount = 0;
+
+        const seatRouteTitle = document.getElementById("seatRouteTitle");
+        const seatRouteMeta = document.getElementById("seatRouteMeta");
+        const sidebarRouteSummary = document.getElementById("sidebarRouteSummary");
+        const sidebarDateTime = document.getElementById("sidebarDateTime");
+
+        const dateDisplay = bookingState.date || "Select date above";
+
+        seatRouteTitle.textContent = `${config.from} → ${config.to}`;
+        seatRouteMeta.textContent = `Departure ${config.departureTime} · ${config.duration}`;
+        sidebarRouteSummary.textContent = `Route: ${config.from} → ${config.to}`;
+        sidebarDateTime.textContent = `Travel date: ${dateDisplay} · Departure ${config.departureTime}`;
+
+        buildSeatGrid();
+        updateSeatUI();
+
+        setActiveStep("seat-selection");
+        smoothScrollTo("#seat-selection");
+      }
+
+      function updateDetailsSummary() {
+        const detailsSummary = document.getElementById("detailsSummary");
+        if (!detailsSummary) return;
+        const seatsCount = bookingState.seats.length;
+        const total = bookingState.amount || 0;
+        detailsSummary.textContent = `Seats selected: ${seatsCount} · Fare: ${formatCurrency(
+          total
+        )}`;
+      }
+
+      function updatePaymentAmount() {
+        const paymentAmount = document.getElementById("paymentAmount");
+        if (!paymentAmount) return;
+        const total = bookingState.amount || 0;
+        paymentAmount.textContent = `Pay ${formatCurrency(
+          total
+        )} via M-Pesa`;
+      }
+
+      function updateConfirmationTicket() {
+        const { route, from, to, date, seats, passenger, amount, reference } =
+          bookingState;
+        if (!route) return;
+
+        document.getElementById(
+          "ticketReference"
+        ).textContent = `Ref: ${reference}`;
+        document.getElementById(
+          "ticketRouteMain"
+        ).textContent = `${from} → ${to}`;
+        document.getElementById(
+          "ticketTravelDate"
+        ).textContent = `Date: ${date || "—"}`;
+        document.getElementById(
+          "ticketTravelTime"
+        ).textContent = `Departure: ${route.departureTime}`;
+        document.getElementById("ticketPassenger").textContent =
+          passenger.fullName || "—";
+        document.getElementById("ticketSeats").textContent = seats
+          .map((s) => `${s.class} ${s.number}`)
+          .join(", ");
+        document.getElementById("ticketAmount").textContent =
+          formatCurrency(amount || 0);
+      }
+
+      function generateReference() {
+        const ts = Date.now().toString().slice(-6);
+        const rand = Math.floor(Math.random() * 90 + 10);
+        return `BEB${ts}${rand}`;
+      }
+
+      function persistBooking() {
+        try {
+          localStorage.setItem(
+            "bebetoLastBooking",
+            JSON.stringify(bookingState)
+          );
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function handleSearchFormSubmit(event) {
+        event.preventDefault();
+        const fromSelect = document.getElementById("fromSelect");
+        const toSelect = document.getElementById("toSelect");
+        const dateInput = document.getElementById("dateInput");
+
+        const from = fromSelect.value;
+        let to = toSelect.value;
+
+        if (from === to) {
+          // Quick guard: flip destination to a sensible default
+          to =
+            from === "Nairobi"
+              ? "Kampala"
+              : from === "Kampala"
+              ? "Nairobi"
+              : "Nairobi";
+          toSelect.value = to;
+        }
+
+        let dateValue = dateInput.value;
+        if (!dateValue) {
+          const today = new Date();
+          dateValue = today.toISOString().split("T")[0];
+          dateInput.value = dateValue;
+        }
+
+        bookingState.from = from;
+        bookingState.to = to;
+        bookingState.date = dateValue;
+
+        updateRoutesMeta();
+        smoothScrollTo("#routes");
+      }
+
+      function handlePassengerFormSubmit(event) {
+        event.preventDefault();
+        const fullName = document.getElementById("fullName");
+        const phone = document.getElementById("phone");
+        const email = document.getElementById("email");
+        const idNumber = document.getElementById("idNumber");
+
+        let valid = true;
+
+        function showError(input, message) {
+          const errorEl = document.querySelector(
+            `.error-text[data-error-for="${input.id}"]`
+          );
+          if (errorEl) {
+            errorEl.textContent = message;
+            errorEl.classList.remove("hidden");
+          }
+          valid = false;
+        }
+
+        function clearError(input) {
+          const errorEl = document.querySelector(
+            `.error-text[data-error-for="${input.id}"]`
+          );
+          if (errorEl) {
+            errorEl.classList.add("hidden");
+          }
+        }
+
+        [fullName, phone, email, idNumber].forEach((input) => {
+          clearError(input);
+        });
+
+        if (!fullName.value.trim()) {
+          showError(fullName, "Please enter the passenger’s full name.");
+        }
+
+        if (!phone.value.trim()) {
+          showError(phone, "Please enter a valid phone number.");
+        }
+
+        if (!email.value.trim() || !email.value.includes("@")) {
+          showError(email, "Please enter a valid email address.");
+        }
+
+        if (!idNumber.value.trim()) {
+          showError(idNumber, "Please enter your ID or passport number.");
+        }
+
+        if (!valid) return;
+
+        bookingState.passenger = {
+          fullName: fullName.value.trim(),
+          phone: phone.value.trim(),
+          email: email.value.trim(),
+          idNumber: idNumber.value.trim(),
+        };
+
+        setActiveStep("payment");
+        updatePaymentAmount();
+        smoothScrollTo("#payment");
+      }
+
+      function handlePaymentFormSubmit(event) {
+        event.preventDefault();
+        const mpesaPhone = document.getElementById("mpesaPhone");
+
+        const errorEl = document.querySelector(
+          '.error-text[data-error-for="mpesaPhone"]'
+        );
+        if (errorEl) {
+          errorEl.classList.add("hidden");
+        }
+
+        if (!mpesaPhone.value.trim()) {
+          if (errorEl) {
+            errorEl.textContent = "Please enter the M-Pesa phone number.";
+            errorEl.classList.remove("hidden");
+          }
+          return;
+        }
+
+        const payNowBtn = document.getElementById("payNowBtn");
+        const paySpinner = document.getElementById("paySpinner");
+        const payNowLabel = document.getElementById("payNowLabel");
+
+        payNowBtn.disabled = true;
+        paySpinner.classList.remove("hidden");
+        payNowLabel.textContent = "Processing...";
+
+        setTimeout(() => {
+          bookingState.reference = generateReference();
+          persistBooking();
+
+          updateConfirmationTicket();
+          setActiveStep("confirmation");
+          smoothScrollTo("#confirmation");
+
+          paySpinner.classList.add("hidden");
+          payNowLabel.textContent = "Pay Now";
+          payNowBtn.disabled = false;
+        }, 1800);
+      }
+
+      function attachEventListeners() {
+        const searchForm = document.getElementById("searchForm");
+        const heroSeeRoutes = document.getElementById("heroSeeRoutes");
+        const navBookNow = document.getElementById("navBookNow");
+        const backToRoutes = document.getElementById("backToRoutes");
+        const continueToDetails = document.getElementById("continueToDetails");
+        const backToSeats = document.getElementById("backToSeats");
+        const backToDetails = document.getElementById("backToDetails");
+        const passengerForm = document.getElementById("passengerForm");
+        const paymentForm = document.getElementById("paymentForm");
+        const downloadPdfBtn = document.getElementById("downloadPdfBtn");
+        const addToCalendarBtn = document.getElementById("addToCalendarBtn");
+        const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        if (searchForm) {
+          searchForm.addEventListener("submit", handleSearchFormSubmit);
+        }
+
+        if (heroSeeRoutes) {
+          heroSeeRoutes.addEventListener("click", () => smoothScrollTo("#routes"));
+        }
+
+        if (navBookNow) {
+          navBookNow.addEventListener("click", () => smoothScrollTo("#routes"));
+        }
+
+        if (backToRoutes) {
+          backToRoutes.addEventListener("click", () => {
+            setActiveStep("");
+            smoothScrollTo("#routes");
+          });
+        }
+
+        if (continueToDetails) {
+          continueToDetails.addEventListener("click", () => {
+            if (bookingState.seats.length === 0) {
+              const seatError = document.getElementById("seatError");
+              if (seatError) seatError.classList.remove("hidden");
+              return;
+            }
+            setActiveStep("passenger-details");
+            smoothScrollTo("#passenger-details");
+          });
+        }
+
+        if (backToSeats) {
+          backToSeats.addEventListener("click", () => {
+            setActiveStep("seat-selection");
+            smoothScrollTo("#seat-selection");
+          });
+        }
+
+        if (backToDetails) {
+          backToDetails.addEventListener("click", () => {
+            setActiveStep("passenger-details");
+            smoothScrollTo("#passenger-details");
+          });
+        }
+
+        if (passengerForm) {
+          passengerForm.addEventListener("submit", handlePassengerFormSubmit);
+        }
+
+        if (paymentForm) {
+          paymentForm.addEventListener("submit", handlePaymentFormSubmit);
+        }
+
+        if (downloadPdfBtn) {
+          downloadPdfBtn.addEventListener("click", () => {
+            alert(
+              "Demo only: in production this would download a branded PDF ticket."
+            );
+          });
+        }
+
+        if (addToCalendarBtn) {
+          addToCalendarBtn.addEventListener("click", () => {
+            alert(
+              "Demo only: in production this would add your trip to Google or Outlook Calendar."
+            );
+          });
+        }
+
+        if (mobileMenuToggle && navLinks) {
+          mobileMenuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("nav-open");
+          });
+
+          navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+              navLinks.classList.remove("nav-open");
+            });
+          });
+        }
+
+        const routeCards = document.querySelectorAll(".route-card");
+        routeCards.forEach((card) => {
+          const routeId = card.getAttribute("data-route-id");
+          const btn = card.querySelector(".route-book-btn");
+          if (!routeId || !btn) return;
+          btn.addEventListener("click", () => selectRoute(routeId));
+        });
+      }
+
+      function restoreLastBooking() {
+        try {
+          const raw = localStorage.getItem("bebetoLastBooking");
+          if (!raw) return;
+          const last = JSON.parse(raw);
+          if (!last || !last.route || !last.reference) return;
+          // Just update confirmation section with last booking as a subtle demo
+          Object.assign(bookingState, last);
+          updateConfirmationTicket();
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function init() {
+        document.getElementById("currentYear").textContent =
+          new Date().getFullYear();
+
+        // Default date to today for convenience
+        const dateInput = document.getElementById("dateInput");
+        if (dateInput && !dateInput.value) {
+          const today = new Date();
+          const iso = today.toISOString().split("T")[0];
+          dateInput.value = iso;
+          bookingState.date = iso;
+        }
+
+        updateRoutesMeta();
+        attachEventListeners();
+        restoreLastBooking();
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
+
